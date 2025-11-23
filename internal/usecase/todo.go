@@ -10,15 +10,15 @@ import (
 	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/service"
 )
 
-// CreateTodoUseCase handles todo item creation
-type CreateTodoUseCase struct {
+// TodoUseCase handles todo item creation
+type TodoUseCase struct {
 	todoRepo       repository.TodoRepository
 	eventPublisher service.EventPublisher
 }
 
 // NewCreateTodoUseCase creates a new CreateTodoUseCase
-func NewCreateTodoUseCase(todoRepo repository.TodoRepository, eventPublisher service.EventPublisher) *CreateTodoUseCase {
-	return &CreateTodoUseCase{
+func NewCreateTodoUseCase(todoRepo repository.TodoRepository, eventPublisher service.EventPublisher) *TodoUseCase {
+	return &TodoUseCase{
 		todoRepo:       todoRepo,
 		eventPublisher: eventPublisher,
 	}
@@ -32,7 +32,7 @@ type CreateTodoInput struct {
 }
 
 // Execute creates a new todo item
-func (uc *CreateTodoUseCase) Execute(ctx context.Context, input CreateTodoInput) (*entity.TodoItem, error) {
+func (uc *TodoUseCase) Execute(ctx context.Context, input CreateTodoInput) (*entity.TodoItem, error) {
 	// Validate input
 	if input.Description == "" {
 		return nil, fmt.Errorf("description cannot be empty")
@@ -60,3 +60,12 @@ func (uc *CreateTodoUseCase) Execute(ctx context.Context, input CreateTodoInput)
 	return todo, nil
 }
 
+// Execute creates a new todo item
+func (uc *TodoUseCase) GetAllTodos(ctx context.Context) ([]*entity.TodoItem, error) {
+	todos, err := uc.todoRepo.GetAllTodos(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get todos: %w", err)
+	}
+
+	return todos, nil
+}

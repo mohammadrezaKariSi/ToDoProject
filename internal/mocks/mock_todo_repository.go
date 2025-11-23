@@ -10,12 +10,14 @@ import (
 
 // MockTodoRepository is a mock implementation of TodoRepository
 type MockTodoRepository struct {
-	mu          sync.Mutex
-	CreateFunc  func(ctx context.Context, todo *entity.TodoItem) error
-	GetByIDFunc func(ctx context.Context, id string) (*entity.TodoItem, error)
-	todos       map[string]*entity.TodoItem
-	createCalls int
-	getCalls    int
+	mu              sync.Mutex
+	CreateFunc      func(ctx context.Context, todo *entity.TodoItem) error
+	GetByIDFunc     func(ctx context.Context, id string) (*entity.TodoItem, error)
+	GetAllTodosFunc func(ctx context.Context) ([]*entity.TodoItem, error)
+	todos           map[string]*entity.TodoItem
+	createCalls     int
+	getCalls        int
+	getAllCalls     int
 }
 
 // NewMockTodoRepository creates a new mock todo repository
@@ -66,10 +68,26 @@ func (m *MockTodoRepository) GetCallCount() int {
 	return m.getCalls
 }
 
-// GetAllTodos returns all stored todos
-func (m *MockTodoRepository) GetAllTodos() map[string]*entity.TodoItem {
+// GetAllTodos mocks the GetAllTodos method
+func (m *MockTodoRepository) GetAllTodos(ctx context.Context) ([]*entity.TodoItem, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return m.todos
+	m.getAllCalls++
+
+	if m.GetAllTodosFunc != nil {
+		return m.GetAllTodosFunc(ctx)
+	}
+
+	var todos []*entity.TodoItem
+	for _, todo := range m.todos {
+		todos = append(todos, todo)
+	}
+	return todos, nil
 }
 
+// GetAllCallCount returns the number of times GetAllTodos was called
+func (m *MockTodoRepository) GetAllCallCount() int {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.getAllCalls
+}

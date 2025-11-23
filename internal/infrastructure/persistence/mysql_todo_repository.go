@@ -69,3 +69,47 @@ func (r *MySQLTodoRepository) GetByID(ctx context.Context, id string) (*entity.T
 	return &todo, nil
 }
 
+// GetAll retrieves all TodoItems from the database
+func (r *MySQLTodoRepository) GetAllTodos(ctx context.Context) ([]*entity.TodoItem, error) {
+	query := `
+		SELECT id, description, due_date, file_id
+		FROM todo_items
+		ORDER BY due_date ASC
+	`
+
+	rows, err := r.db.QueryContext(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query todo items: %w", err)
+	}
+	defer rows.Close()
+
+	var todos []*entity.TodoItem
+
+	for rows.Next() {
+		var todo entity.TodoItem
+		var idStr string
+
+		err := rows.Scan(
+			&idStr,
+			&todo.Description,
+			&todo.DueDate,
+			&todo.FileID,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan todo item: %w", err)
+		}
+
+		todo.ID, err = uuid.Parse(idStr)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse UUID: %w", err)
+		}
+
+		todos = append(todos, &todo)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, fmt.Errorf("error iterating over rows: %w", err)
+	}
+
+	return todos, nil
+}

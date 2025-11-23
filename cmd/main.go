@@ -98,6 +98,8 @@ func main() {
 	router := mux.NewRouter()
 	router.HandleFunc("/upload", uploadHandler.HandleUpload).Methods("POST")
 	router.HandleFunc("/todo", todoHandler.HandleCreateTodo).Methods("POST")
+	router.HandleFunc("/list", todoHandler.HandleGetListTodos).Methods("GET")
+
 	router.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte("OK"))
@@ -179,4 +181,3 @@ func createBucketIfNotExists(s3Client *s3.S3, bucket string) error {
 	})
 	return err
 }
-

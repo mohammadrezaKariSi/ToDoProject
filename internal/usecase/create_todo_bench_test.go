@@ -61,4 +61,3 @@ func BenchmarkCreateTodoUseCase_Execute_Validation(b *testing.B) {
 		_, _ = useCase.Execute(ctx, input)
 	}
 }
-
