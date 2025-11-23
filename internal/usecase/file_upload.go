@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/mohammadreza/todoproject/internal/domain/service"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/service"
 )
 
 const (

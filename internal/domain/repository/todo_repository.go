@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
 )
 
 // TodoRepository defines the interface for TodoItem persistence

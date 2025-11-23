@@ -17,11 +17,11 @@ import (
 	"github.com/aws/aws-sdk-go/service/s3"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
-	"github.com/mohammadreza/todoproject/internal/infrastructure/persistence"
-	"github.com/mohammadreza/todoproject/internal/infrastructure/storage"
-	"github.com/mohammadreza/todoproject/internal/infrastructure/stream"
-	"github.com/mohammadreza/todoproject/internal/interface/http/handler"
-	"github.com/mohammadreza/todoproject/internal/usecase"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/infrastructure/persistence"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/infrastructure/storage"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/infrastructure/stream"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/interface/http/handler"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/usecase"
 	"github.com/redis/go-redis/v9"
 )
 

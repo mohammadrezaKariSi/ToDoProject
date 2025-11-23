@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
 )
 
 // EventPublisher defines the interface for publishing events

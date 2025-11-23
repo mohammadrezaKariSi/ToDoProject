@@ -7,7 +7,7 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/google/uuid"
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
 )
 
 func BenchmarkMySQLTodoRepository_Create(b *testing.B) {

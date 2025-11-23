@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
-	"github.com/mohammadreza/todoproject/internal/domain/repository"
-	"github.com/mohammadreza/todoproject/internal/domain/service"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/repository"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/service"
 )
 
 // CreateTodoUseCase handles todo item creation

@@ -5,7 +5,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
 )
 
 // MockTodoRepository is a mock implementation of TodoRepository

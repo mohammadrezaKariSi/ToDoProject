@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mohammadreza/todoproject/internal/domain/entity"
-	"github.com/mohammadreza/todoproject/internal/mocks"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/domain/entity"
+	"github.com/mohammadrezaKariSi/ToDoProject/internal/mocks"
 	"github.com/stretchr/testify/assert"
 )
 
